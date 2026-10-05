@@ -160,9 +160,9 @@ const allProducts = [
 
   // ───────── PRIMER, PUTTY, ENAMEL, ALL-ROUNDER ─────────
   item(23, "BP Inex", "Both", "BP", "#1D4ED8", {
-    finish: "Interior and Exterior Emulsion",
-    description: "Andar aur bahar dono deewaron ke liye ek hi emulsion. Sasta aur kaam ka.",
-    usp: ["Interior aur exterior dono ke liye", "Emulsion paint"],
+    finish: "Interior and Exterior Primer",
+    description: "Andar aur bahar dono deewaron ke liye ek hi primer. Paint se pehle pehla coat, sasta aur kaam ka.",
+    usp: ["Interior aur exterior dono ke liye", "Primer", "Paint ki pakad behtar karta hai"],
   }),
   item(24, "BP White Primer Lite", "Other", "BP", "#BE185D", {
     finish: "Water Thinnable Cement Primer",
@@ -178,6 +178,36 @@ const allProducts = [
     finish: "Silk Smooth Finish",
     description: "Deewar ko chikna banane wali acrylic putty. Paint se pehle deewar ki sataha barabar karti hai.",
     usp: ["Silk smooth finish", "Acrylic putty", "10 kg pack"],
+  }),
+  item(27, "Bison Lite", "Interior", "Bison", "#EAB308", {
+    finish: "Interior Acrylic Emulsion",
+    description: "Sabse sasta Bison interior acrylic emulsion. Kam budget mein deewaron ko saaf-suthra look.",
+    usp: ["Interior acrylic emulsion", "Value for money"],
+  }),
+  item(28, "Silk Glamor", "Interior", "Silk Glamor", "#B45309", {
+    finish: "Luxury Interior Emulsion",
+    description: "Luxury interior emulsion, deewaron ko silk jaisi shaan deta hai.",
+    usp: ["Luxury interior emulsion", "Silk jaisi shaan"],
+  }),
+  item(29, "Walmasta Primer", "Both", "Walmasta", "#16A34A", {
+    finish: "Exterior & Interior Primer",
+    description: "Andar aur bahar dono deewaron ke liye primer. Paint se pehle lagane se finish behtar aati hai.",
+    usp: ["Interior aur exterior dono ke liye", "Paint ki pakad behtar karta hai"],
+  }),
+  item(30, "Luxol PU Enamel", "Other", "Luxol", "#B91C1C", {
+    warranty: "4 Years", finish: "PU Enamel",
+    description: "Lakdi aur lohe ke liye PU enamel paint, 4 saal ki warranty ke saath.",
+    usp: ["PU enamel", "4 saal warranty", "Lakdi aur lohe ke liye"],
+  }),
+  item(31, "Dampstop Advanced", "Other", "Home Shield", "#0EA5E9", {
+    warranty: "5 Years", finish: "Penetrative Wall Sealer",
+    description: "Deewar mein seelan rokne wala penetrative wall sealer. Nano-Silicone Technology ke saath.",
+    usp: ["Nano-Silicone Technology", "5 saal waterproofing warranty", "Penetrative wall sealer"],
+  }),
+  item(32, "Roof Kool & Seal", "Other", "Home Shield", "#2563EB", {
+    warranty: "10 Years", finish: "Waterproof Roof Coating",
+    description: "Chhat ke liye waterproof coating. Barish se bachaati hai aur surface ka temperature kam karti hai.",
+    usp: ["10 saal waterproofing warranty", "Surface temperature 10°C tak kam", "Waterproof roof coating"],
   }),
 ];
 
