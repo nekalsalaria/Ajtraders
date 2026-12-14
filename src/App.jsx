@@ -1,17 +1,17 @@
 import "./premium.css";
 import { LangProvider } from "./i18n/LangContext";
 import { EnquiryProvider } from "./context/EnquiryContext";
-import Navbar from "./components/Navbar";
-import Home from "./components/Home";
-import About from "./components/About";
-import Products from "./components/Products";
-import Tools from "./components/Tools";
-import Customer from "./components/Customer";
-import FAQ from "./components/FAQ";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import EnquiryDrawer from "./components/EnquiryDrawer";
-import MobileBar from "./components/MobileBar";
+import Navbar from "./Components/Navbar";
+import Home from "./Components/Home";
+import About from "./Components/About";
+import Products from "./Components/Products";
+import Tools from "./Components/Tools";
+import Customer from "./Components/Customer";
+import FAQ from "./Components/FAQ";
+import Contact from "./Components/Contact";
+import Footer from "./Components/Footer";
+import EnquiryDrawer from "./Components/EnquiryDrawer";
+import MobileBar from "./Components/MobileBar";
 
 export default function App() {
   return (
