@@ -1,6 +1,6 @@
 import { SHOP, telLink, waLink } from "../data/shop";
 import { useLang } from "../i18n/LangContext";
-import { Icon, focusRing } from "./ui";
+import { Icon, focusRing } from "./ui.jsx";
 
 const LINKS = [
   ["home", "nav.home"], ["about", "nav.about"], ["products", "nav.products"],
