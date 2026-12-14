@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLang } from "../i18n/LangContext";
-import { SectionHead, Icon, focusRing } from "./ui";
+import { SectionHead, Icon, focusRing } from "./ui.jsx";
 
 const COUNT = 8;
 

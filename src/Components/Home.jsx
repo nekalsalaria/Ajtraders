@@ -10,7 +10,7 @@ import { products } from "../data/products";
 import { telLink, waLink } from "../data/shop";
 import { useLang } from "../i18n/LangContext";
 import { useEnquiry } from "../context/EnquiryContext";
-import { Icon, focusRing } from "./ui";
+import { Icon, focusRing } from "./ui.jsx";
 
 const PHOTOS = [aj1, aj2, aj3, aj4, aj5, aj6];
 

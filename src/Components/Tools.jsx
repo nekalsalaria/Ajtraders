@@ -1,5 +1,5 @@
 import { useLang } from "../i18n/LangContext";
-import { SectionHead } from "./Ui";
+import { SectionHead } from "./ui.jsx";
 import Calculator from "./Calculator.jsx";
 import ShadeHelper from "./ShadeHelper";
 

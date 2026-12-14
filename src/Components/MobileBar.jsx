@@ -1,6 +1,6 @@
 import { telLink, waLink } from "../data/shop";
 import { useLang } from "../i18n/LangContext";
-import { Icon } from "./ui";
+import { Icon } from "./ui.jsx";
 
 export default function MobileBar() {
   const { t } = useLang();
