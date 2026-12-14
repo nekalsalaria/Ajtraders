@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { SHOP, waLink } from "../data/shop";
+import { useLang } from "../i18n/LangContext";
+import { Icon, SectionHead, focusRing } from "./ui";
 
 /* ─────────────────────────────────────────────────────────────
-   ASLI customers ki photos: src/customers/ folder mein daalo (jpg/png/webp).
-   Wo apne aap neeche gallery mein dikhengi. Folder khaali ho to sirf
-   "Aap bhi apna ghar dikhayein" wala card dikhega.
+   REAL customer photos: put them in src/customers/ (jpg/png/webp).
+   They show up in the gallery automatically.
 
-   ASLI reviews: customer ki ijazat se neeche likho, jaise:
+   REAL reviews: add them below, with the customer's permission:
    { name: "Ramesh Kumar", place: "Chadwal", text: "Paint bahut achha laga." }
    ───────────────────────────────────────────────────────────── */
 const REVIEWS = [];
@@ -18,42 +19,38 @@ const imgs = import.meta.glob("../customers/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WE
 const PHOTOS = Object.values(imgs);
 
 export default function Customer() {
+  const { t } = useLang();
   const [open, setOpen] = useState(null);
 
   useEffect(() => {
     if (open === null) return;
-    const onKey = (e) => e.key === "Escape" && setOpen(null);
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(null);
+      if (e.key === "ArrowRight") setOpen((i) => (i + 1) % PHOTOS.length);
+      if (e.key === "ArrowLeft") setOpen((i) => (i - 1 + PHOTOS.length) % PHOTOS.length);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
   }, [open]);
 
   return (
-    <main className="bg-zinc-950 text-white px-5 py-16 sm:py-20">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-10">
-          <h2 className="text-4xl sm:text-5xl font-black">
-            Hamare <span className="text-yellow-400">Customers</span>
-          </h2>
-          <p className="mt-3 text-zinc-400 text-lg max-w-xl mx-auto">
-            Chadwal aur Kathua ke aas-paas ke ghar jinhe AJ Traders ke paint se rang mila.
-          </p>
-        </div>
+    <div className="bg-zinc-950 text-white px-5 py-16 sm:py-24 border-t border-zinc-900">
+      <div className="max-w-6xl mx-auto">
+        <SectionHead title={t("cust.title")} sub={t("cust.sub")} />
 
         {PHOTOS.length > 0 && (
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-12">
             {PHOTOS.map((src, n) => (
               <button
-                key={src}
-                onClick={() => setOpen(n)}
-                aria-label={`Photo ${n + 1} bada karein`}
-                className="overflow-hidden rounded-2xl border border-zinc-800"
+                key={src} onClick={() => setOpen(n)} aria-label={t("cust.openPhoto", { n: n + 1 })}
+                className={`overflow-hidden rounded-2xl border border-zinc-800 ${focusRing}`}
               >
-                <img
-                  src={src}
-                  alt={`AJ Traders ke paint se rangaa ghar ${n + 1}`}
-                  loading="lazy"
-                  className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-500"
-                />
+                <img src={src} alt={t("cust.alt", { n: n + 1 })} loading="lazy" className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-500" />
               </button>
             ))}
           </div>
@@ -66,57 +63,53 @@ export default function Customer() {
                 <blockquote className="text-zinc-200 leading-relaxed">“{r.text}”</blockquote>
                 <figcaption className="mt-4 text-sm">
                   <span className="font-bold">{r.name}</span>
-                  <span className="text-zinc-500"> · {r.place}</span>
+                  <span className="text-zinc-500"> – {r.place}</span>
                 </figcaption>
               </figure>
             ))}
           </div>
         )}
 
-        <div className="max-w-xl mx-auto bg-zinc-900 border border-zinc-800 rounded-3xl p-7 text-center">
+        <div className="max-w-xl bg-zinc-900 border border-zinc-800 rounded-3xl p-7">
           <div className="text-4xl mb-2" aria-hidden="true">📸</div>
-          <h3 className="text-2xl font-black mb-2">Aap bhi apna ghar dikhayein</h3>
-          <p className="text-zinc-400 mb-5">
-            Humare paint se ghar rangwaya hai? Photo WhatsApp par bhejiye, hum yahan lagayenge. Aur Google par review likhkar dusre logon ki madad kijiye.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <h3 className="font-display text-2xl font-bold mb-2">{t("cust.share")}</h3>
+          <p className="text-zinc-400 mb-5 leading-relaxed">{t("cust.shareP")}</p>
+          <div className="flex flex-col sm:flex-row gap-3">
             <a
               href={waLink("Namaste AJ Traders, mai apne ghar ki photo bhejna chahta hoon.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-green-600 hover:bg-green-500 font-bold px-6 py-3.5 rounded-2xl"
+              target="_blank" rel="noopener noreferrer"
+              className={`inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 font-bold px-6 py-3.5 rounded-2xl ${focusRing}`}
             >
-              💬 Photo bhejein
+              <Icon name="chat" /> {t("cust.sendPhoto")}
             </a>
             <a
-              href={SHOP.mapLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-zinc-600 hover:border-yellow-400 font-semibold px-6 py-3.5 rounded-2xl"
+              href={SHOP.mapLink} target="_blank" rel="noopener noreferrer"
+              className={`inline-flex items-center justify-center gap-2 border border-zinc-600 hover:border-amber-300 font-semibold px-6 py-3.5 rounded-2xl ${focusRing}`}
             >
-              ⭐ Google par review dein
+              <Icon name="star" /> {t("cust.review")}
             </a>
           </div>
         </div>
       </div>
 
       {open !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setOpen(null)}
-          className="fixed inset-0 z-[10000] bg-black/90 flex items-center justify-center p-4"
-        >
-          <img src={PHOTOS[open]} alt="" className="max-h-full max-w-full rounded-2xl" />
-          <button
-            onClick={() => setOpen(null)}
-            aria-label="Band karein"
-            className="absolute top-4 right-4 w-11 h-11 rounded-full bg-zinc-800 text-xl"
-          >
-            ✕
+        <div role="dialog" aria-modal="true" onClick={() => setOpen(null)} className="fixed inset-0 z-[10000] bg-black/90 flex items-center justify-center p-4">
+          <img src={PHOTOS[open]} alt="" className="max-h-full max-w-full rounded-2xl" onClick={(e) => e.stopPropagation()} />
+          <button onClick={() => setOpen(null)} aria-label={t("nav.close")} className={`absolute top-4 right-4 w-11 h-11 rounded-full bg-zinc-800 flex items-center justify-center ${focusRing}`}>
+            <Icon name="close" />
           </button>
+          {PHOTOS.length > 1 && (
+            <>
+              <button onClick={(e) => { e.stopPropagation(); setOpen((i) => (i - 1 + PHOTOS.length) % PHOTOS.length); }} aria-label={t("cust.prev")} className={`absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-zinc-800/90 flex items-center justify-center ${focusRing}`}>
+                <Icon name="left" />
+              </button>
+              <button onClick={(e) => { e.stopPropagation(); setOpen((i) => (i + 1) % PHOTOS.length); }} aria-label={t("cust.next")} className={`absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-zinc-800/90 flex items-center justify-center ${focusRing}`}>
+                <Icon name="right" />
+              </button>
+            </>
+          )}
         </div>
       )}
-    </main>
+    </div>
   );
 }
